@@ -15,10 +15,11 @@ May the best bikeshed win.
 [[http://gbracha.blogspot.com/2009/07/ban-on-imports-continued.html]]
 
 * Use cases to support
-** Module developer
-** Module user
-** Package maintainer
-** Operator (deployer)
+** Module developer (Devahi)
+It shouldn't be hard for Dev to version her new code. When she writes in a feature, she wants to follow the semantic versioning system and do major updates for breaking changes, minor updates for new interfaces, etc. without having to manually verify that she computed the version number correctly.
+** Module user (Upton)
+** Package maintainer (Manfred)
+** Operator (deployer) (Ophelia)
 
 * Opinions
 ** washort
