@@ -1,0 +1,26 @@
+May the best bikeshed win.
+
+* Models to study
+** Python module system
+http://legacy.python.org/dev/peps/pep-0302/
+** Java module system
+** Racket units
+http://docs.racket-lang.org/reference/mzlib_unit.html
+** Scheme48 module system
+http://community.schemewiki.org/?p=scheme48-module-system
+http://s48.org/1.8/manual/manual-Z-H-5.html
+** ML structures/signatures/functors
+** Newspeak
+http://gbracha.blogspot.com/2009/06/ban-on-imports.html
+http://gbracha.blogspot.com/2009/07/ban-on-imports-continued.html
+
+* Use cases to support
+** Module developer
+** Module user
+** Package maintainer
+** Operator (deployer)
+
+* Opinions
+** washort
+Python and Java use 'import'. Things like Racket and Scheme48 have a configuration language to express the ways that code is connected together. I'd like more of the latter and less of the former in Monte. Being able to support static linking, side-by-side deployment of different module versions in the same process, and parameterized modules are all things that having 'import' makes hard, so far as I can tell.
+
