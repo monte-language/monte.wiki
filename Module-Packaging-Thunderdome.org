@@ -43,3 +43,4 @@ Node.js uses a function called `require`, which gets a instance of the target, p
 I don't know yet.
 
  * Semantic versioning seems good. Haskell's flavor seems plusgood.
+ * Statements are incompatible with Monte; we should not have a special magical statement for imports.
