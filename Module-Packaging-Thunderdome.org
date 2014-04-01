@@ -24,3 +24,9 @@ May the best bikeshed win.
 ** washort
 Python and Java use 'import'. Things like Racket and Scheme48 have a configuration language to express the ways that code is connected together. I'd like more of the latter and less of the former in Monte. Being able to support static linking, side-by-side deployment of different module versions in the same process, and parameterized modules are all things that having 'import' makes hard, so far as I can tell.
 
+** mythmon
+Node.js uses a function called `require`, which gets a instance of the target, possibly cached, executes it, and returns a special name from the target. In particular, if casino.js has a line like `module.exports = caesarsPalace;`, then calling `require('foo')` would return `caesarsPalace`. I like this for a few reasons:
+
+1. It makes exports explicit. The things that get exported from a module (and therefore are available for import) are explicitly stated and controlled.
+2. It separates the steps of getting a thing, and binding that thing to a name. (consider Python's `import casino` vs Node's `var theRealCasino = require('casino');`
+3. It provides a path for extensions to the import mechanism. Consider `require("casino", ">=1.0")`
