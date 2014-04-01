@@ -13,6 +13,9 @@ May the best bikeshed win.
 ** Newspeak
 [[http://gbracha.blogspot.com/2009/06/ban-on-imports.html]]
 [[http://gbracha.blogspot.com/2009/07/ban-on-imports-continued.html]]
+** Haskell
+[[http://www.haskell.org/haskellwiki/Import]]
+[[http://www.haskell.org/haskellwiki/Package_versioning_policy]]
 ** Semantic versioning
 [[http://semver.org/]]
 
@@ -20,8 +23,10 @@ May the best bikeshed win.
 ** Module developer (Devahi)
 It shouldn't be hard for Dev to version her new code. When she writes in a feature, she wants to follow the semantic versioning system and do major updates for breaking changes, minor updates for new interfaces, etc. without having to manually verify that she computed the version number correctly.
 ** Module user (Upton)
+Upton just wants a version of his dependency which works with his application. He doesn't care which version it is, as long as it's new enough to work and not so new that he has to port his own code forward. He doesn't want to support two versions, just one.
 ** Package maintainer (Manfred)
 ** Operator (deployer) (Ophelia)
+Filly would like her deployment process to be simple, but also wants to be able to reproduce environments precisely. She uses Puppet/Chef/etc. for deploying, and it's important to her that a rollout onto dozens or hundreds of servers be repeatable.
 
 * Opinions
 ** washort
@@ -33,3 +38,8 @@ Node.js uses a function called `require`, which gets a instance of the target, p
 1. It makes exports explicit. The things that get exported from a module (and therefore are available for import) are explicitly stated and controlled.
 2. It separates the steps of getting a thing, and binding that thing to a name. (consider Python's `import casino` vs Node's `var theRealCasino = require('casino');`
 3. It provides a path for extensions to the import mechanism. Consider `require("casino", ">=1.0")`
+
+** Corbin
+I don't know yet.
+
+*** Semantic versioning seems good.
