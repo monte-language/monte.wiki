@@ -87,7 +87,7 @@ Or, one that I like even better: Lets define a syntax solely for passing a code 
         frobinate(ej)
         fail("it didn't eject.")
 
-This lets me do one of my favorite things: defining the syntax in itself. Here I will add a construct that Monte is clearly lacking*: unless. As you can see here, the `|...|` thing is optional if empty.
+This lets me do one of my favorite things: defining the syntax in itself. Here I will add a construct that Monte is clearly lacking [^1]: unless. As you can see here, the `|...|` thing is optional if empty.
 
     def unless := fn (cond, block):
         if (!cond):
@@ -96,4 +96,4 @@ This lets me do one of my favorite things: defining the syntax in itself. Here I
     unless (itsSunny):
         bringARainJacket()
 
-* I don't think Monte needs an unless construct. Ruby only had so many good ideas.
+[^1]: I don't think Monte needs an unless construct. Ruby only had so many good ideas.
