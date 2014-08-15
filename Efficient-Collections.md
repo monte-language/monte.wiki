@@ -25,3 +25,8 @@ In order to be deterministic, sets generally have to be always ordered, either a
 ## Total Ordering for Monte Objects
 
 We have a problem. Objects are not always comparable. We can't simply make all objects have comparison operations; this would not fix the problem that `42 > "the answer"` is neither `true` nor `false`. (It is, of course, an exceptional condition.)
+
+We could hash objects. However, this requires defining a hash method which pervades all objects in the object model:
+* How can object hashes be stable?
+* May different runtimes have different hash implementations?
+* May objects override the runtime's hashing algorithm per-object?
