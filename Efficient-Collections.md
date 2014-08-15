@@ -26,7 +26,13 @@ In order to be deterministic, sets generally have to be always ordered, either a
 
 We have a problem. Objects are not always comparable. We can't simply make all objects have comparison operations; this would not fix the problem that `42 > "the answer"` is neither `true` nor `false`. (It is, of course, an exceptional condition.)
 
-We could hash objects. However, this requires defining a hash method which pervades all objects in the object model:
-* How can object hashes be stable?
-* May different runtimes have different hash implementations?
-* May objects override the runtime's hashing algorithm per-object?
+We could hash objects. However, this requires defining a hash method which pervades all objects in the object model and is completely stable. This would, in turn, require fixing the hashing method for all time, which is not the kind of commitment we're prepared to make. So hash tables cannot be used on their own; a list of keys would be required as well.
+
+operation    | ConstList | ConstList + hash table
+-------------|-----------|-----------------------
+and/1        | O(n * m)  | O(n * m)
+contains/1   | O(n)      | O(1)
+intersects/1 | O(n * m)  | O(min(n, m))
+or/1         | O(n * m)  | O(n + m)
+with/1       | O(n)      | O(n)
+without/1    | O(n)      | O(n)
