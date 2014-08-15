@@ -31,6 +31,7 @@ We could hash objects. However, this requires defining a hash method which perva
 operation    | ConstList | ConstList + hash table
 -------------|-----------|-----------------------
 and/1        | O(n * m)  | O(n * m)
+butNot/1     | O(n * m)  | O(n)
 contains/1   | O(n)      | O(1)
 intersects/1 | O(n * m)  | O(min(n, m))
 or/1         | O(n * m)  | O(n + m)
