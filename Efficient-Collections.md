@@ -15,3 +15,13 @@ operation | array | list | deque
 last/0    | O(1)  | O(n) | O(1)
 with/1    | O(n)  | O(n) | O(1)
 with/2    | O(n)  | O(n) | O(n)
+
+`sort/0` is always going to be O(n lg n). `size/0` is always going to be O(1).
+
+# ConstSet
+
+In order to be deterministic, sets generally have to be always ordered, either according to insertion order or some stable internal total ordering.
+
+## Total Ordering for Monte Objects
+
+We have a problem. Objects are not always comparable. We can't simply make all objects have comparison operations; this would not fix the problem that `42 > "the answer"` is neither `true` nor `false`. (It is, of course, an exceptional condition.)
