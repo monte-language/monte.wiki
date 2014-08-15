@@ -12,4 +12,6 @@ ConstList would seem to be the easiest of these to plan for, but even here, ther
 
 operation | array | list | deque
 ----------|-------|------|-------
-with/1    |am O(1)| O(n) | O(1)
+last/0    | O(1)  | O(n) | O(1)
+with/1    | O(n)  | O(n) | O(1)
+with/2    | O(n)  | O(n) | O(n)
