@@ -6,6 +6,12 @@ Requirements:
 
 First we need to determine Const structures. All Flex structures can be modeled as mutable wrappers around persistent Const structures, and all Const structures are persistent with `ConstList.with/1`, `ConstList.with/2`, `ConstSet.with/1`, `ConstSet.without/1`, `ConstMap.with/2`, etc.
 
+## Total Ordering for Monte Objects
+
+We have a problem. Objects are not always comparable. We can't simply make all objects have comparison operations; this would not fix the problem that `42 > "the answer"` is neither `true` nor `false`. (It is, of course, an exceptional condition.)
+
+We could hash objects. However, this requires defining a hash method which pervades all objects in the object model and is completely stable. This would, in turn, require fixing the hashing method for all time, which is not the kind of commitment we're prepared to make. So hash tables cannot be used on their own; a list of keys would be required as well.
+
 # ConstList
 
 ConstList would seem to be the easiest of these to plan for, but even here, there are several possibilities:
@@ -22,12 +28,6 @@ with/2    | O(n)  | O(n) | O(n)
 
 In order to be deterministic, sets generally have to be always ordered, either according to insertion order or some stable internal total ordering.
 
-## Total Ordering for Monte Objects
-
-We have a problem. Objects are not always comparable. We can't simply make all objects have comparison operations; this would not fix the problem that `42 > "the answer"` is neither `true` nor `false`. (It is, of course, an exceptional condition.)
-
-We could hash objects. However, this requires defining a hash method which pervades all objects in the object model and is completely stable. This would, in turn, require fixing the hashing method for all time, which is not the kind of commitment we're prepared to make. So hash tables cannot be used on their own; a list of keys would be required as well.
-
 operation    | ConstList | ConstList + hash table
 -------------|-----------|-----------------------
 and/1        | O(n * m)  | O(n * m)
@@ -37,3 +37,7 @@ intersects/1 | O(n * m)  | O(min(n, m))
 or/1         | O(n * m)  | O(n + m)
 with/1       | O(n)      | O(n)
 without/1    | O(n)      | O(n)
+
+# ConstMap
+
+ConstMap complexities are the same as ConstSet complexities.
