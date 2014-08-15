@@ -20,12 +20,26 @@ operation | array    | list | list (reversed) | deque
 ----------|----------|------|-----------------|-------------
 add/1     | O(n + m) | O(n) | O(m)            | O(min(n, m))
 contains/1| O(n)     | O(n) | O(n)            | O(n)
+diverge/0 | O(n)     | O(1) | O(1)            | O(1)
 get/1     | O(1)     | O(n) | O(n)            | O(n)
 last/0    | O(1)     | O(n) | O(1)            | O(1)
 with/1    | O(n)     | O(n) | O(1)            | O(1)
 with/2    | O(n)     | O(n) | O(n)            | O(n)
 
 `sort/0` is always going to be O(n lg n). `size/0` is always going to be O(1).
+
+# FlexList
+
+operation | array          | list | list (reversed) | deque
+----------|----------------|------|-----------------|-------------
+add/1     | O(n + m)       | O(n) | O(m)            | O(min(n, m))
+contains/1| O(n)           | O(n) | O(n)            | O(n)
+get/1     | O(1)           | O(n) | O(n)            | O(n)
+insert/2  | O(n)           | O(n) | O(n)            | O(n)
+last/0    | O(1)           | O(n) | O(1)            | O(1)
+snapshot/0| O(n)           | O(1) | O(1)            | O(1)
+push/1    | amortized O(1) | O(n) | O(1)            | O(1)
+pop/0     | O(1)           | O(n) | O(1)            | O(1)
 
 # ConstSet
 
