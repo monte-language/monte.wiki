@@ -16,11 +16,14 @@ We could hash objects. However, this requires defining a hash method which perva
 
 ConstList would seem to be the easiest of these to plan for, but even here, there are several possibilities:
 
-operation | array | list | deque
-----------|-------|------|-------
-last/0    | O(1)  | O(n) | O(1)
-with/1    | O(n)  | O(n) | O(1)
-with/2    | O(n)  | O(n) | O(n)
+operation | array    | list | list (reversed) | deque
+----------|----------|------|-----------------|-------------
+add/1     | O(n + m) | O(n) | O(m)            | O(min(n, m))
+contains/1| O(n)     | O(n) | O(n)            | O(n)
+get/1     | O(1)     | O(n) | O(n)            | O(n)
+last/0    | O(1)     | O(n) | O(1)            | O(1)
+with/1    | O(n)     | O(n) | O(1)            | O(1)
+with/2    | O(n)     | O(n) | O(n)            | O(n)
 
 `sort/0` is always going to be O(n lg n). `size/0` is always going to be O(1).
 
