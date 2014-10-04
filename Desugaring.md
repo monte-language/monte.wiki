@@ -13,6 +13,7 @@ None of these following transformations are currently in the language.
 ## Final guard application
 
 `def name :guard := specimen` -> `def name := guard.coerce(specimen, null)`
+
 `def name :guard exit ej := specimen` -> `def name := guard.coerce(specimen, ej)`
 
 This transformation eliminates guards on final slots by inlining the application of the guard to the specimen.
@@ -28,6 +29,7 @@ This transformation eliminates variable bindings syntactically, replacing them w
 A possible alternative to rewriting final slots would be to rewrite all accesses to this variable to treat it as a reified slot within its scope:
 
 `name` -> `name.get()`
+
 `name := value` -> `name.put(value)`
 
 ## Return value guards
