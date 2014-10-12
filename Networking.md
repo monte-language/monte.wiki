@@ -1,6 +1,22 @@
-Problem statement: **Networking is hard. How does Monte effectively provide networking primitives?**
+Problem statement: **Networking is hard. How does Monte effectively provid0e networking primitives?**
 
 The rules:
 
 1. Networking is unsafe. Therefore, it must conform to the principle of least privilege.
 1. Networking can block. However, Monte forbids blocking during turns. Therefore, all blocking networking must occur between turns, never during turns.
+
+# Corbin's Strawman
+
+What Corbin has been doing in Typhon and MT. Not anywhere close to sane, but usable.
+
+Clients: Open connections with an unsafe function `connectTo(host, port)` which returns a Promise for a fount and drain.
+
+Servers: Listen with `listenOn(port, handler)`. The `handler(fount, drain)` is called with a fount and drain on every incoming connection.
+
+The fount is a source of incoming data. To read from it, call `to flowTo(drain)` and pass a user-crafted drain with a `to receive(data)` method. To close the connection, call `to stopFlowing()`.
+
+The drain is a sink of outgoing data. To write to it, call `to receive(data)`.
+
+## Problems
+
+* Servers: Whether each incoming connection is afforded its own vat is undefined. Ideally vats would be cheap enough that a vat per connection would be possible.
