@@ -36,4 +36,30 @@ A possible alternative to rewriting final slots would be to rewrite all accesses
 
 `method m(x, y) :rv { expr }` -> `method m(x, y) { rv.coerce(expr) }`
 
-This transformation eliminates return value guards entirely.
+This transformation eliminates return value guards.
+
+## Method argument guards
+
+`method m(x :g) { expr }` -> `method m(_x) { def x := g.coerce(x); expr }`
+
+This transformation eliminates method argument guards.
+
+Note that a de Brujin renaming of the incoming name is necessary; for aesthetic and debugging purposes, it may be easier to rename `x` inside `expr` instead, and leave the "x" name as-is in the method signature.
+
+# Experimental
+
+These rules would change the semantics of Monte if adopted.
+
+## Var-slots to def-slots
+
+`var name := value` -> `def name := _var(value)`
+
+`var name :guard := specimen` -> `def name := _var(value, guard)`
+
+All subsequent accesses are rewritten:
+
+`name := newValue` -> `name.put(newValue)`
+
+`name` -> `name.get()`
+
+This causes all variables to be changed to immutable references to instances of `_var`, a primitive which cannot be implemented in pure Monte which is capable of storing a single mutable reference.
