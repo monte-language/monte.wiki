@@ -10,15 +10,23 @@ Note that this requires the inner `expr` to have its return-exprs expanded into 
 
 None of these following transformations are currently in the language.
 
-## Final guard application
+## Guard removal
 
-`def name :guard := specimen` -> `def name := guard.coerce(specimen, null)`
+### Ignore guard removal
+
+`def _ :guard exit ej := specimen` -> `guard.coerce(specimen, ej)`
+
+`def _ := specimen` -> `null`
+
+Ignore patterns can be entirely removed. If there are guards, then the guards can be applied.
+
+### Final guard removal
 
 `def name :guard exit ej := specimen` -> `def name := guard.coerce(specimen, ej)`
 
 This transformation eliminates guards on final slots by inlining the application of the guard to the specimen.
 
-## Var-slots
+### Var-slots
 
 `var name :guard exit ej := specimen` -> `def &name := __makeVarSlot(guard, ej, specimen)`
 
