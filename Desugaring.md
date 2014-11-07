@@ -10,6 +10,16 @@ Note that this requires the inner `expr` to have its return-exprs expanded into 
 
 None of these following transformations are currently in the language.
 
+## Scope analysis improvements
+
+### Def scoping
+
+`expr; def patt exit ej := value; anotherExpr` -> expr; { def patt exit ej := value; anotherExpr }`
+
+Introduce a scope around all definitions done within sequences. The scope is positioned such that the return value of the sequence is still the same.
+
+This transformation permits an implementation to transform definitions to let-style name bindings; definition expressions are the only pattern-matching syntax that would need such a transformation in order to do so.
+
 ## Guard removal
 
 ### Ignore guard removal
