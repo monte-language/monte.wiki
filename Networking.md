@@ -1,4 +1,4 @@
-Problem statement: **Networking is hard. How does Monte effectively provid0e networking primitives?**
+Problem statement: **Networking is hard. How does Monte effectively provide networking primitives?**
 
 The rules:
 
@@ -20,3 +20,21 @@ The drain is a sink of outgoing data. To write to it, call `to receive(data)`.
 ## Problems
 
 * Servers: Whether each incoming connection is afforded its own vat is undefined. Ideally vats would be cheap enough that a vat per connection would be possible.
+
+# Endpoints
+
+The API is as follows: There are two QPs, `server` and `client`. To make an endpoint, just pass a QL description to one of these QPs, and then call `to listen()` or `to connect()` to get a server or client object. From there, use drains and founts as with the strawman proposal.
+
+Server:
+
+    def handler(fount, drain):
+        pass
+
+    def serverEndpoint := server`tcp:port=80`
+    server.listen(handler)
+
+Client:
+
+    def clientEndpoint := client`tcp:host=example.com:port=80`
+    when (def p := client.connect()) ->
+        def [fount, drain] = p
