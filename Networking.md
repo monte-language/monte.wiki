@@ -38,3 +38,22 @@ Client:
     def clientEndpoint := client`tcp:host=example.com:port=80`
     when (def p := client.connect()) ->
         def [fount, drain] = p
+
+## Extensibility and Privilege
+
+It should be possible to extend the possible endpoints listed on the QPs. A possible mechanism might go as follows:
+
+    def monteExampleProtocol([=> port, => host, => key, => flyingMonkeys]):
+        pass
+
+    def extendedClient := client.withProtocol("mep", ["port", "host", "key", "flyingMonkeys"])
+
+In order to contain privilege, the `client` and `server` endpoint generators should be considered to have all of the privileges necessary to generate clients and servers for all of their protocols, and should be attenuated as necessary to limit possible misdeeds.
+
+    def noUDP := client.withoutProtocol("udp")
+    def onlyUNIX := client.withOnlyProtocol("unix")
+
+Further attenuation is possible on-demand, for example to only permit listening on a particular interface or connecting on a particular port, but should not be done through the endpoint objects; it's easy enough to do ad-hoc:
+
+    def HTTPClientEndpoint(host):
+        return client`tcp:host=$host:port=80`
