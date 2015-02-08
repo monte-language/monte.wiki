@@ -13,3 +13,8 @@ The specification doesn't yet exist. Monte's runtime semantics, desugaring, etc.
 ### Elusive Eight
 
 The Elusive Eight statistics primitives should be methods of doubles. This'll require effort since they're absent from libc/RPython/other languages of choice.
+
+# Tooling
+## Syntax checker
+## Type/guard checker
+## Package/module manager
