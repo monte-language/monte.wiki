@@ -1,5 +1,11 @@
 This page is where to put ideas for Monte (the language, the kernel, the runtime, the ecosystem) which are not even yet started, so that we don't forget them.
 
+# Language
+
+## Specification
+
+The specification doesn't yet exist. Monte's runtime semantics, desugaring, etc. are all specified by implementation. Not a great way to go about things.
+
 # Runtime
 
 ## Primitive objects
