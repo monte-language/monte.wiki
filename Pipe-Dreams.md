@@ -14,6 +14,12 @@ The specification doesn't yet exist. Monte's runtime semantics, desugaring, etc.
 
 The Elusive Eight statistics primitives should be methods of doubles. This'll require effort since they're absent from libc/RPython/other languages of choice.
 
+### Unittest
+
+The ``unittest`` object in Typhon's universal scope is really awesome. Can we standardize it?
+
+We should see if it's possible to create QuickCheck-style interactions with guards when testing.
+
 # Tooling
 ## Syntax checker
 ## Type/guard checker
