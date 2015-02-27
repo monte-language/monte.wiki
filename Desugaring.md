@@ -30,11 +30,13 @@ This transformation permits an implementation to transform definitions to let-st
 
 Ignore patterns can be entirely removed. If there are guards, then the guards can be applied.
 
-### Final guard removal
+### ~~Final guard removal~~
 
 `def name :guard exit ej := specimen` -> `def name := guard.coerce(specimen, ej)`
 
-This transformation eliminates guards on final slots by inlining the application of the guard to the specimen.
+~~This transformation eliminates guards on final slots by inlining the application of the guard to the specimen.~~
+
+**REMOVED**: This does not correctly preserve guards for binding-based auditing.
 
 ### Var-slots
 
@@ -50,19 +52,25 @@ A possible alternative to rewriting final slots would be to rewrite all accesses
 
 `name := value` -> `name.put(value)`
 
-## Return value guards
+This transformation is done within Typhon during SmallCaps code generation.
+
+## ~~Return value guards~~
 
 `method m(x, y) :rv { expr }` -> `method m(x, y) { rv.coerce(expr) }`
 
-This transformation eliminates return value guards.
+~~This transformation eliminates return value guards.~~
 
-## Method argument guards
+**REMOVED**: Destroys information required for auditing.
+
+## ~~Method argument guards~~
 
 `method m(x :g) { expr }` -> `method m(_x) { def x := g.coerce(x); expr }`
 
-This transformation eliminates method argument guards.
+~~This transformation eliminates method argument guards.~~
 
-Note that a de Brujin renaming of the incoming name is necessary; for aesthetic and debugging purposes, it may be easier to rename `x` inside `expr` instead, and leave the "x" name as-is in the method signature.
+~~Note that a de Brujin renaming of the incoming name is necessary; for aesthetic and debugging purposes, it may be easier to rename `x` inside `expr` instead, and leave the "x" name as-is in the method signature.~~
+
+**REMOVED**: Besides altering auditing, this complicates the semantics of method signatures like `method m(g, x :g)`.
 
 # Experimental
 
