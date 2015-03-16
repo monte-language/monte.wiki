@@ -16,3 +16,9 @@ Here are some methods that collections should have, if those methods have reason
 * ``contains(needle) :Bool``: whether the given object is in the collection, using standard equality. Might test keys, values, or elements, depending on what makes sense for the collection; ``containsKey()`` or ``containsValue()`` could be provided for more specificity. Collections should document whether they are O(1), O(log n), or O(n).
 * ``snapshot()``: an immutable copy of the collection. COW, etc.
 * ``diverge()``: a mutable copy of the collection. Just being a mutable cell is acceptable.
+
+# Idioms
+
+## Unresolved
+
+Should accumulation be done with a final binding to a FlexList, or a variable binding to a ConstList?
