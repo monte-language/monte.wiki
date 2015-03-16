@@ -19,6 +19,10 @@ Here are some methods that collections should have, if those methods have reason
 
 # Idioms
 
+## Use Regions for Membership
+
+When performing a membership test on a range or union of ranges, use a region instead of a set. Regions have very good asymptotic performance for these tests.
+
 ## Unresolved
 
 Should accumulation be done with a final binding to a FlexList, or a variable binding to a ConstList?
