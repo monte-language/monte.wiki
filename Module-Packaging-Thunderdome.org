@@ -1,5 +1,8 @@
 May the best bikeshed win.
 
+*stabilized somewhat? see [module docs](http://monte.readthedocs.org/en/latest/modules.html)*
+
+
 * Models to study
 ** Python module system
 [[http://legacy.python.org/dev/peps/pep-0302/]]
