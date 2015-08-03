@@ -4,6 +4,8 @@ Welcome to the monte wiki!
 
 If you have issues, please open them. Doc/spec issues on the monte repo, Typhon and stdlib issues on the typhon repo.
 
+[[Getting Started]]
+
 ## Getting Started
 
 See *How To Monte* in the [typhon README](https://github.com/monte-language/typhon)
