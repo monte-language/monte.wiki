@@ -1,4 +1,43 @@
-See *How To Monte* in the [typhon README](https://github.com/monte-language/typhon)
+The *How To Monte* section of the [typhon README](https://github.com/monte-language/typhon) doesn't seem to keep up with development.
+
+## Monte quick start with Nix
+
+Once you [get nix](https://nixos.org/nix/download.html), you can install the typhon VM for monte:
+
+```
+$ nix-channel --add http://selina.inze.house:3000/project/typhon/channel/latest
+$ nix-channel --update
+$ nix-env -i typhon-vm
+$ nix-env -i typhon
+$ nix-env -q
+typhon
+typhon-vm
+```
+
+Then you can start the REPL:
+
+```
+$ monte
+...
+Importing: /nix/store/p70gba9ly586ngv7bl2i1k7bkjaq5fbv-typhon/mast/lib/tubes/pumpTube.ty
+▲> 1+1
+Result: 2
+```
+
+### Why nix?
+
+The move to libuv took the project beyond pure rpython into C/C++ dependencies, and nix provides an elegant way to manage the dependency (e.g. dad1f9712dcd7b8be949ef16ace78b64ea7fa4bb of Sep 1).
+
+
+### How to get Nix on Ubuntu
+
+Pick from the [nix downloads](https://nixos.org/nix/download.html) and install, for example, [nix_1.10-1_amd64.deb](http://hydra.nixos.org/build/25489739/download/1/nix_1.10-1_amd64.deb). Then, following the [installation instructions](https://nixos.org/nix/manual/#chap-installation):
+
+```
+$ sudo mkdir /nix
+$ sudo chown $LOGNAME /nix
+$ source /etc/profile.d/nix.sh
+```
 
 ## Adventures with Monte and Typhon
 
