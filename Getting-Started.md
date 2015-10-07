@@ -24,6 +24,14 @@ Importing: /nix/store/p70gba9ly586ngv7bl2i1k7bkjaq5fbv-typhon/mast/lib/tubes/pum
 Result: 2
 ```
 
+### Keeping up to date
+
+The usual approach would be `nix-env -u typhon`, but since the monte nix builds don't (yet) have increasing versions, we need to add the `--leq` flag:
+
+```
+$ nix-env -u --leq typhon
+```
+
 ### Why nix?
 
 The move to libuv took the project beyond pure rpython into C/C++ dependencies, and nix provides an elegant way to manage the dependency (e.g. dad1f9712dcd7b8be949ef16ace78b64ea7fa4bb of Sep 1).
