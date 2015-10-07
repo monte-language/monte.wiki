@@ -29,7 +29,7 @@ Result: 2
 The usual approach would be `nix-env -u typhon`, but since the monte nix builds don't (yet) have increasing versions, we need to add the `--leq` flag:
 
 ```
-$ nix-env -u --leq typhon
+$ nix-env -u --leq typhon typhon-vm
 ```
 
 ### Why nix?
