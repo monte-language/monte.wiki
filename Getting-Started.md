@@ -2,7 +2,7 @@ The *How To Monte* section of the [typhon README](https://github.com/monte-langu
 
 ## Monte quick start with Nix
 
-Once you [get nix](https://nixos.org/nix/download.html), you can install the typhon VM for monte:
+Once you [get nix](https://nixos.org/nix/download.html), you can subscribe to [the typhon-latest channel](http://selina.inze.house:3000/project/typhon/channel/latest) and install the typhon VM and standard library ("mast") for monte:
 
 ```
 $ nix-channel --add http://selina.inze.house:3000/project/typhon/channel/latest
@@ -29,6 +29,7 @@ Result: 2
 The usual approach would be `nix-env -u typhon`, but since the monte nix builds don't (yet) have increasing versions, we need to add the `--leq` flag:
 
 ```
+$ nix-channel --update
 $ nix-env -u --leq typhon typhon-vm
 ```
 
