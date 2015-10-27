@@ -48,34 +48,8 @@ $ sudo chown $LOGNAME /nix
 $ source /etc/profile.d/nix.sh
 ```
 
-## Adventures with Monte and Typhon
+## Troubleshooting
 
-@dckc managed to get started from scratch on July 25, 2015. These are some problems he hit and some solutions for them.
-
-Be sure you can install the dependencies from `requirements.txt`. You should see:
-
-```
-Successfully installed Twisted rpython zope.interface pytest py
-```
-
-### PyPy bitness mismatch
-
-On Ubuntu 12.04 with PyPy 2.4.0:
-```
-python -m rpython -O2 main
-
-AssertionError: Mixed configuration of the word size of the machine:
-	the underlying Python was compiled with maxint=2147483647,
-	but the C compiler says that 'void *' is 8 bytes
-```
-
-Try [the pypy ppa](https://launchpad.net/~pypy/+archive/ubuntu/ppa).
-
-Don't forget to install `pypy-dev` or you'll get:
-
-```
-twisted/runner/portmap.c:10:20: fatal error: Python.h: No such file or directory
-```
 
 ### typhon import errors look different
 
