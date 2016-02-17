@@ -26,7 +26,7 @@ Result: 2
 
 ### Keeping up to date
 
-The usual approach would be `nix-env -u typhon`, but since the monte nix builds don't (yet) have increasing versions, we need to add the `--leq` flag:
+The usual approach would be `nix-env -u typhon`, but since the monte nix builds don't (yet: [#65](https://github.com/monte-language/typhon/issues/65)) have increasing versions, we need to add the `--leq` flag:
 
 ```
 $ nix-channel --update
