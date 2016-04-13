@@ -7,17 +7,15 @@ Once you [get nix](https://nixos.org/nix/download.html), you can subscribe to [t
 ```
 $ nix-channel --add http://selina.inze.house:3000/project/typhon/channel/latest
 $ nix-channel --update
-$ nix-env -i typhon-vm
-$ nix-env -i typhon
+$ nix-env -i mt
 $ nix-env -q
-typhon
-typhon-vm
+mt
 ```
 
 Then you can start the REPL:
 
 ```
-$ monte
+$ mt repl
 ...
 Importing: /nix/store/p70gba9ly586ngv7bl2i1k7bkjaq5fbv-typhon/mast/lib/tubes/pumpTube.ty
 ▲> 1+1
