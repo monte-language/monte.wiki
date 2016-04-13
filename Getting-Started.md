@@ -28,7 +28,7 @@ The usual approach would be `nix-env -u typhon`, but since the monte nix builds 
 
 ```
 $ nix-channel --update
-$ nix-env -u --leq typhon typhon-vm
+$ nix-env -u --leq typhon typhon-vm mt
 ```
 
 ### Why nix?
