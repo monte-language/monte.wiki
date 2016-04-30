@@ -1,6 +1,8 @@
 Welcome to the monte wiki!
 
-Have fun [[Getting Started]]!
+ - Enjoy the [Monte language documentation](http://monte.readthedocs.io/).
+ - Have fun [[Getting Started]]!
+
 
 ## Feedback
 
