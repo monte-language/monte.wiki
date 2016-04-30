@@ -59,30 +59,3 @@ $ sudo chown $LOGNAME /nix
 $ source /etc/profile.d/nix.sh
 ```
 
-## Troubleshooting
-
-
-### typhon import errors look different
-
-If `./mt-typhon -l boot script.ty` loses thus:
-
-```
-<testRemoveUnusedBareNouns> PASS
-Importing: script.ty
-RPython traceback:
-  File "implement.c", line 4067, in entryPoint
-  File "typhon_importing.c", line 208, in obtainModule
-  ...
-Fatal RPython error: IOError
-Aborted (core dumped)
-```
-
-Note that it was importing `script.ty` and it got an IOError. This happens if `script.mt` has not been compiled.
-
-Likewise, don't ask typhon to execute a monte source file directly:
-
-```
-$ ./mt-typhon -l mast ../airbrus/airbrus.mt
-Importing: ../airbrus/airbrus.mt
-<LoadFailed object at 0x832d80>
-```
