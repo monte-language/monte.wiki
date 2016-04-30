@@ -1,5 +1,6 @@
 ## Starting a Monte REPL with docker
 
+We provide a [montelang/repl](https://hub.docker.com/r/montelang/repl/) image for use with [docker](https://www.docker.com/).
 ```
 $ docker run -it montelang/repl
 
