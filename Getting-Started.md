@@ -1,4 +1,11 @@
-The *How To Monte* section of the [typhon README](https://github.com/monte-language/typhon) doesn't seem to keep up with development.
+## Starting a Monte REPL with docker
+
+```
+$ docker run -it montelang/repl
+
+▲> 1+1
+Result: 2
+```
 
 ## Monte quick start with Nix
 
