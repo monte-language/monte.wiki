@@ -9,7 +9,7 @@ Result: 2
 
 ## Monte quick start with Nix
 
-Once you [get nix](https://nixos.org/nix/download.html), you can subscribe to [the typhon-latest channel](http://selina.inze.house:3000/project/typhon/channel/latest) and install the typhon VM and standard library ("mast") for monte:
+Once you [get nix](https://nixos.org/nix/download.html), you can subscribe to [the typhon-latest channel](http://selina.inze.house:3000/project/typhon/channel/latest) and install `mt`:
 
 ```
 $ nix-channel --add http://selina.inze.house:3000/project/typhon/channel/latest
@@ -24,9 +24,14 @@ Then you can start the REPL:
 ```
 $ mt repl
 ...
-Importing: /nix/store/p70gba9ly586ngv7bl2i1k7bkjaq5fbv-typhon/mast/lib/tubes/pumpTube.ty
 ▲> 1+1
 Result: 2
+```
+
+Or run a script:
+
+```
+$ mt eval myscript.mt
 ```
 
 ### Keeping up to date
