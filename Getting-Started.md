@@ -46,7 +46,7 @@ $ nix-env -u --leq typhon typhon-vm mt
 
 ### Why nix?
 
-The move to libuv took the project beyond pure rpython into C/C++ dependencies, and nix provides an elegant way to manage the dependency (e.g. dad1f9712dcd7b8be949ef16ace78b64ea7fa4bb of Sep 1).
+The [move to libuv](https://github.com/monte-language/typhon/commit/dad1f9712dcd7b8be949ef16ace78b64ea7fa4bb) took the project beyond pure rpython into C/C++ dependencies, and nix provides an elegant way to manage the dependency.
 
 
 ### How to get Nix on Ubuntu
