@@ -10,20 +10,20 @@ Result: 2
 
 ## Monte quick start with Nix
 
-Once you [get nix](https://nixos.org/nix/download.html), you can subscribe to [the typhon-latest channel](http://selina.inze.house:3000/project/typhon/channel/latest) and install `mt`:
+Once you [get nix](https://nixos.org/nix/download.html), you can subscribe to [the typhon-latest channel](http://selina.inze.house:3000/project/typhon/channel/latest) and install `monte`:
 
 ```
 $ nix-channel --add http://selina.inze.house:3000/project/typhon/channel/latest
 $ nix-channel --update
-$ nix-env -i mt
+$ nix-env -i monte
 $ nix-env -q
-mt
+monte
 ```
 
 Then you can start the REPL:
 
 ```
-$ mt repl
+$ monte repl
 ...
 ▲> 1+1
 Result: 2
@@ -32,16 +32,14 @@ Result: 2
 Or run a script:
 
 ```
-$ mt eval myscript.mt
+$ monte eval myscript.mt
 ```
 
 ### Keeping up to date
 
-The usual approach would be `nix-env -u typhon`, but since the monte nix builds don't (yet: [#65](https://github.com/monte-language/typhon/issues/65)) have increasing versions, we need to add the `--leq` flag:
-
 ```
 $ nix-channel --update
-$ nix-env -u --leq typhon typhon-vm mt
+$ nix-env -i monte
 ```
 
 ### Why nix?
